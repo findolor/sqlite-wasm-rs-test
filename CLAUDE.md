@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build Commands
 
 ### Main Build Process
-- `./bundle.sh` - Complete build pipeline that:
+- `./scripts/local-bundle.sh` - Complete build pipeline that:
   1. Builds `sqlite-web-core` with `wasm-pack build --target web`
   2. Embeds WASM into JavaScript worker template
   3. Builds `sqlite-web` package with embedded core
@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `cd packages/sqlite-web && wasm-pack build --target web --out-dir ../../pkg`
 
 ### Testing
-- `./test.sh` - Run all Rust WASM tests (both packages)
+- `nix develop -c test-wasm` - Run all Rust WASM tests (both packages)
 - `cd packages/sqlite-web-core && wasm-pack test --headless --chrome` - Test core package only
 - `cd packages/sqlite-web && wasm-pack test --headless --chrome` - Test worker package only
 
@@ -37,7 +37,7 @@ This is a **Rust WebAssembly SQLite Worker** project with a workspace architectu
   - `worker.rs` - Main worker entry point called by `worker_main()`
   - `database.rs` - SQLite database operations using `sqlite-wasm-rs`
   - `coordination.rs` - Worker coordination and messaging
-  - `database_functions.rs` - Custom database functions (uses rain.math.float)
+  - `database_functions/` - Custom database functions (uses rain.math.float)
   - `messages.rs` - Message serialization/deserialization
 - **Dependencies**: sqlite-wasm-rs, alloy (Ethereum tooling), rain-math-float
 - **Output**: WASM module with JS glue code
